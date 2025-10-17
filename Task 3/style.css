@@ -1,0 +1,84 @@
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    background-color: #f4f4f9;
+    font-family: Arial, sans-serif;
+}
+
+.calculator {
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    background-color: #fff;
+    padding: 20px;
+    width: 320px; /* Fixed width for better grid control */
+}
+
+/* Calculator Display */
+.calculator-display {
+    width: 100%;
+    height: 60px;
+    margin-bottom: 20px;
+    padding: 10px;
+    text-align: right;
+    font-size: 2.5em;
+    border: none;
+    background-color: #222;
+    color: white;
+    border-radius: 5px;
+    box-sizing: border-box;
+    pointer-events: none; /* Disables manual input */
+}
+
+/* CSS Grid System for Buttons */
+.calculator-buttons {
+    display: grid;
+    /* 4 columns of equal size */
+    grid-template-columns: repeat(4, 1fr); 
+    gap: 10px;
+}
+
+.btn {
+    padding: 20px;
+    border: none;
+    border-radius: 5px;
+    font-size: 1.2em;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    outline: none;
+}
+
+.btn:hover {
+    opacity: 0.9;
+}
+
+/* Specific Button Styling */
+
+.btn-number, .btn-clear {
+    background-color: #e0e0e0;
+    color: #333;
+}
+
+.btn-operator {
+    background-color: #ff9500; /* Orange for operators */
+    color: white;
+}
+
+.btn-equals {
+    background-color: #4CAF50; /* Green for equals */
+    color: white;
+    /* Makes the equals button span 2 rows */
+    grid-row: span 2; 
+    height: 100%; /* Ensure it fills the space */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.zero-span {
+    /* Makes the 0 button span 2 columns */
+    grid-column: span 2; 
+}
